@@ -4,3 +4,28 @@ author: "Olaoluwa Adebambo"
 format: html
 ---
 
+
+```{r}
+#| echo: false
+#| message: false
+library(tidyverse)
+library(palmerpenguins)
+```
+
+
+```{r}
+#| echo: false
+penguins |>
+  drop_na() |>
+  ggplot(aes(x = flipper_length_mm, y = body_mass_g, color = species)) +
+  geom_point(size = 3, alpha = 0.8) +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(
+    title = "Penguin Flipper Length vs Body Mass",
+    subtitle = "Comparing penguin species",
+    x = "Flipper Length (mm)",
+    y = "Body Mass (g)",
+    color = "Species"
+  ) +
+  theme_minimal()
+```
